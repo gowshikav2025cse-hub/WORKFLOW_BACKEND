@@ -8,71 +8,71 @@ const Workflow = require('../models/Workflow');
 
 const serviceKeywords = {
   // Email services
-  gmail:    { triggers: ['gmailTrigger'], actions: ['gmailSend', 'gmailSearch'], keywords: ['gmail', 'google mail', 'google email'] },
-  outlook:  { triggers: ['outlookTrigger'], actions: ['outlookSend'], keywords: ['outlook', 'office 365 mail', 'hotmail', 'live mail', 'microsoft email', 'microsoft mail'] },
+  gmail: { triggers: ['gmailTrigger'], actions: ['gmailSend', 'gmailSearch'], keywords: ['gmail', 'google mail', 'google email'] },
+  outlook: { triggers: ['outlookTrigger'], actions: ['outlookSend'], keywords: ['outlook', 'office 365 mail', 'hotmail', 'live mail', 'microsoft email', 'microsoft mail'] },
   sendgrid: { triggers: [], actions: ['sendgridSend'], keywords: ['sendgrid', 'transactional email'] },
-  smtp:     { triggers: [], actions: ['sendEmail'], keywords: ['smtp', 'email server', 'mail server'] },
+  smtp: { triggers: [], actions: ['sendEmail'], keywords: ['smtp', 'email server', 'mail server'] },
 
   // Chat & Messaging
-  slack:    { triggers: ['slackTrigger'], actions: ['slackSendMessage', 'slackReaction'], keywords: ['slack', 'slack message', 'slack channel'] },
-  discord:  { triggers: ['discordTrigger'], actions: ['discordSendMessage'], keywords: ['discord', 'discord server', 'discord channel'] },
-  teams:    { triggers: ['teamsTrigger'], actions: ['teamsSendMessage'], keywords: ['teams', 'microsoft teams', 'ms teams'] },
+  slack: { triggers: ['slackTrigger'], actions: ['slackSendMessage', 'slackReaction'], keywords: ['slack', 'slack message', 'slack channel'] },
+  discord: { triggers: ['discordTrigger'], actions: ['discordSendMessage'], keywords: ['discord', 'discord server', 'discord channel'] },
+  teams: { triggers: ['teamsTrigger'], actions: ['teamsSendMessage'], keywords: ['teams', 'microsoft teams', 'ms teams'] },
   telegram: { triggers: ['telegramTrigger'], actions: ['telegramSendMessage'], keywords: ['telegram', 'tg', 'telegram bot'] },
   whatsapp: { triggers: ['whatsappTrigger'], actions: ['whatsappSend'], keywords: ['whatsapp', 'wa'] },
-  twilio:   { triggers: [], actions: ['twilioSms', 'twilioCall'], keywords: ['twilio', 'sms', 'text message', 'voice call'] },
+  twilio: { triggers: [], actions: ['twilioSms', 'twilioCall'], keywords: ['twilio', 'sms', 'text message', 'voice call'] },
 
   // CRM & Marketing
-  hubspot:    { triggers: ['hubspotTrigger'], actions: ['hubspotCreateContact', 'hubspotCreateDeal'], keywords: ['hubspot', 'hubspot crm'] },
+  hubspot: { triggers: ['hubspotTrigger'], actions: ['hubspotCreateContact', 'hubspotCreateDeal'], keywords: ['hubspot', 'hubspot crm'] },
   salesforce: { triggers: ['salesforceTrigger'], actions: ['salesforceCreate', 'salesforceQuery'], keywords: ['salesforce', 'sfdc', 'sf crm'] },
-  mailchimp:  { triggers: [], actions: ['mailchimpAddSubscriber', 'mailchimpSendCampaign'], keywords: ['mailchimp', 'newsletter', 'mailing list', 'email campaign'] },
+  mailchimp: { triggers: [], actions: ['mailchimpAddSubscriber', 'mailchimpSendCampaign'], keywords: ['mailchimp', 'newsletter', 'mailing list', 'email campaign'] },
 
   // Productivity
   googleSheets: { triggers: ['googleSheetsTrigger'], actions: ['googleSheetsRead', 'googleSheetsWrite'], keywords: ['google sheets', 'spreadsheet', 'sheets', 'gsheets', 'google spreadsheet', 'excel online'] },
-  notion:       { triggers: ['notionTrigger'], actions: ['notionCreatePage', 'notionQuery'], keywords: ['notion', 'notion database', 'notion page'] },
-  airtable:     { triggers: ['airtableTrigger'], actions: ['airtableCreate', 'airtableSearch'], keywords: ['airtable', 'airtable base'] },
-  trello:       { triggers: [], actions: ['trelloCreateCard', 'trelloMoveCard'], keywords: ['trello', 'trello board', 'kanban'] },
-  asana:        { triggers: [], actions: ['asanaCreateTask', 'asanaUpdateTask'], keywords: ['asana', 'asana task', 'asana project'] },
-  jira:         { triggers: [], actions: ['jiraCreateIssue', 'jiraUpdateIssue'], keywords: ['jira', 'jira ticket', 'jira issue'] },
-  clickup:      { triggers: [], actions: ['clickupCreateTask'], keywords: ['clickup', 'click up'] },
-  monday:       { triggers: [], actions: ['mondayCreateItem'], keywords: ['monday', 'monday.com'] },
-  todoist:      { triggers: [], actions: ['todoistCreateTask'], keywords: ['todoist'] },
+  notion: { triggers: ['notionTrigger'], actions: ['notionCreatePage', 'notionQuery'], keywords: ['notion', 'notion database', 'notion page'] },
+  airtable: { triggers: ['airtableTrigger'], actions: ['airtableCreate', 'airtableSearch'], keywords: ['airtable', 'airtable base'] },
+  trello: { triggers: [], actions: ['trelloCreateCard', 'trelloMoveCard'], keywords: ['trello', 'trello board', 'kanban'] },
+  asana: { triggers: [], actions: ['asanaCreateTask', 'asanaUpdateTask'], keywords: ['asana', 'asana task', 'asana project'] },
+  jira: { triggers: [], actions: ['jiraCreateIssue', 'jiraUpdateIssue'], keywords: ['jira', 'jira ticket', 'jira issue'] },
+  clickup: { triggers: [], actions: ['clickupCreateTask'], keywords: ['clickup', 'click up'] },
+  monday: { triggers: [], actions: ['mondayCreateItem'], keywords: ['monday', 'monday.com'] },
+  todoist: { triggers: [], actions: ['todoistCreateTask'], keywords: ['todoist'] },
 
   // Cloud Storage
   googleDrive: { triggers: [], actions: ['googleDriveUpload', 'googleDriveDownload'], keywords: ['google drive', 'gdrive', 'drive'] },
-  dropbox:     { triggers: [], actions: ['dropboxUpload', 'dropboxDownload'], keywords: ['dropbox'] },
-  s3:          { triggers: [], actions: ['s3Upload', 's3Download'], keywords: ['aws s3', 's3', 'amazon s3', 'aws'] },
-  onedrive:    { triggers: [], actions: ['onedriveUpload'], keywords: ['onedrive', 'microsoft drive', 'one drive'] },
-  box:         { triggers: [], actions: ['boxUpload'], keywords: ['box', 'box.com'] },
+  dropbox: { triggers: [], actions: ['dropboxUpload', 'dropboxDownload'], keywords: ['dropbox'] },
+  s3: { triggers: [], actions: ['s3Upload', 's3Download'], keywords: ['aws s3', 's3', 'amazon s3', 'aws'] },
+  onedrive: { triggers: [], actions: ['onedriveUpload'], keywords: ['onedrive', 'microsoft drive', 'one drive'] },
+  box: { triggers: [], actions: ['boxUpload'], keywords: ['box', 'box.com'] },
 
   // Database
-  mysql:     { triggers: [], actions: ['mysqlQuery', 'mysqlInsert'], keywords: ['mysql', 'mariadb'] },
-  postgres:  { triggers: [], actions: ['postgresQuery', 'postgresInsert'], keywords: ['postgresql', 'postgres', 'pg'] },
-  mongodb:   { triggers: [], actions: ['mongoFind', 'mongoInsert'], keywords: ['mongodb', 'mongo', 'nosql'] },
-  redis:     { triggers: [], actions: ['redisCommand'], keywords: ['redis', 'cache', 'key-value'] },
-  supabase:  { triggers: [], actions: ['supabaseQuery'], keywords: ['supabase'] },
-  firebase:  { triggers: [], actions: ['firestoreRead', 'firestoreWrite'], keywords: ['firebase', 'firestore', 'google firebase'] },
+  mysql: { triggers: [], actions: ['mysqlQuery', 'mysqlInsert'], keywords: ['mysql', 'mariadb'] },
+  postgres: { triggers: [], actions: ['postgresQuery', 'postgresInsert'], keywords: ['postgresql', 'postgres', 'pg'] },
+  mongodb: { triggers: [], actions: ['mongoFind', 'mongoInsert'], keywords: ['mongodb', 'mongo', 'nosql'] },
+  redis: { triggers: [], actions: ['redisCommand'], keywords: ['redis', 'cache', 'key-value'] },
+  supabase: { triggers: [], actions: ['supabaseQuery'], keywords: ['supabase'] },
+  firebase: { triggers: [], actions: ['firestoreRead', 'firestoreWrite'], keywords: ['firebase', 'firestore', 'google firebase'] },
 
   // E-Commerce
-  shopify:     { triggers: ['shopifyTrigger'], actions: ['shopifyGetProducts', 'shopifyCreateOrder'], keywords: ['shopify', 'shopify store'] },
-  stripe:      { triggers: ['stripeTrigger'], actions: ['stripeCharge', 'stripeCustomer'], keywords: ['stripe', 'stripe payment'] },
-  paypal:      { triggers: [], actions: ['paypalPayment'], keywords: ['paypal'] },
+  shopify: { triggers: ['shopifyTrigger'], actions: ['shopifyGetProducts', 'shopifyCreateOrder'], keywords: ['shopify', 'shopify store'] },
+  stripe: { triggers: ['stripeTrigger'], actions: ['stripeCharge', 'stripeCustomer'], keywords: ['stripe', 'stripe payment'] },
+  paypal: { triggers: [], actions: ['paypalPayment'], keywords: ['paypal'] },
   woocommerce: { triggers: ['woocommerceTrigger'], actions: [], keywords: ['woocommerce', 'woo', 'wordpress shop'] },
 
   // Social Media
-  twitter:   { triggers: [], actions: ['twitterPost', 'twitterSearch'], keywords: ['twitter', 'x', 'tweet'] },
-  linkedin:  { triggers: [], actions: ['linkedinPost'], keywords: ['linkedin', 'linked in'] },
-  facebook:  { triggers: [], actions: ['facebookPost'], keywords: ['facebook', 'fb', 'meta'] },
+  twitter: { triggers: [], actions: ['twitterPost', 'twitterSearch'], keywords: ['twitter', 'x', 'tweet'] },
+  linkedin: { triggers: [], actions: ['linkedinPost'], keywords: ['linkedin', 'linked in'] },
+  facebook: { triggers: [], actions: ['facebookPost'], keywords: ['facebook', 'fb', 'meta'] },
   instagram: { triggers: [], actions: ['instagramPost'], keywords: ['instagram', 'ig', 'insta'] },
-  youtube:   { triggers: [], actions: ['youtubeUpload'], keywords: ['youtube', 'yt'] },
+  youtube: { triggers: [], actions: ['youtubeUpload'], keywords: ['youtube', 'yt'] },
 
   // Developer Tools
-  github:  { triggers: ['githubTrigger'], actions: ['githubCreateIssue', 'githubCreatePR'], keywords: ['github', 'gh'] },
-  gitlab:  { triggers: ['gitlabTrigger'], actions: ['gitlabCreateIssue'], keywords: ['gitlab'] },
+  github: { triggers: ['githubTrigger'], actions: ['githubCreateIssue', 'githubCreatePR'], keywords: ['github', 'gh'] },
+  gitlab: { triggers: ['gitlabTrigger'], actions: ['gitlabCreateIssue'], keywords: ['gitlab'] },
 
   // AI
-  openai:      { triggers: [], actions: ['openaiChat', 'openaiImage', 'openaiEmbeddings'], keywords: ['openai', 'chatgpt', 'gpt', 'dall-e', 'dalle'] },
-  claude:      { triggers: [], actions: ['claudeChat'], keywords: ['claude', 'anthropic'] },
-  gemini:      { triggers: [], actions: ['geminiChat'], keywords: ['gemini', 'google ai', 'bard'] },
+  openai: { triggers: [], actions: ['openaiChat', 'openaiImage', 'openaiEmbeddings'], keywords: ['openai', 'chatgpt', 'gpt', 'dall-e', 'dalle'] },
+  claude: { triggers: [], actions: ['claudeChat'], keywords: ['claude', 'anthropic'] },
+  gemini: { triggers: [], actions: ['geminiChat'], keywords: ['gemini', 'google ai', 'bard'] },
   huggingface: { triggers: [], actions: ['huggingfaceInference'], keywords: ['hugging face', 'hf', 'huggingface'] },
 };
 
@@ -168,36 +168,36 @@ const conceptToService = {
 
 // Action verbs with intent
 const actionVerbs = {
-  send:     'action',
-  create:   'action',
-  update:   'action',
-  delete:   'action',
-  read:     'action',
-  get:      'action',
-  fetch:    'action',
-  write:    'action',
-  post:     'action',
-  upload:   'action',
+  send: 'action',
+  create: 'action',
+  update: 'action',
+  delete: 'action',
+  read: 'action',
+  get: 'action',
+  fetch: 'action',
+  write: 'action',
+  post: 'action',
+  upload: 'action',
   download: 'action',
-  search:   'action',
-  find:     'action',
-  add:      'action',
-  remove:   'action',
-  trigger:  'trigger',
-  when:     'trigger',
-  watch:    'trigger',
-  monitor:  'trigger',
-  listen:   'trigger',
-  receive:  'trigger',
-  on:       'trigger',
-  check:    'condition',
-  if:       'condition',
-  filter:   'condition',
+  search: 'action',
+  find: 'action',
+  add: 'action',
+  remove: 'action',
+  trigger: 'trigger',
+  when: 'trigger',
+  watch: 'trigger',
+  monitor: 'trigger',
+  listen: 'trigger',
+  receive: 'trigger',
+  on: 'trigger',
+  check: 'condition',
+  if: 'condition',
+  filter: 'condition',
   validate: 'condition',
-  verify:   'condition',
-  log:      'output',
-  return:   'output',
-  output:   'output',
+  verify: 'condition',
+  log: 'output',
+  return: 'output',
+  output: 'output',
 };
 
 // ═══════════════════════════════════════════════════
@@ -520,6 +520,21 @@ const templates = [
   },
 ];
 
+const getNodeCategory = (t) => {
+  if (!t) return 'action';
+  const l = t.toLowerCase();
+  if (l.includes('trigger') || l === 'manual' || l === 'webhook' || l === 'schedule') return 'trigger';
+  if (l.includes('if') || l.includes('condition') || l === 'filter') return 'condition';
+  if (l.includes('output') || l.includes('log')) return 'output';
+  return 'action';
+};
+
+templates.forEach(tpl => {
+  tpl.nodes.forEach(n => {
+    if (!n.data.category) n.data.category = getNodeCategory(n.data.nodeType || n.type);
+  });
+});
+
 // ═══════════════════════════════════════════════════
 // ██  ROUTES
 // ═══════════════════════════════════════════════════
@@ -658,6 +673,10 @@ router.post('/suggest', async (req, res) => {
       suggestion.nodes = nodeList;
       suggestion.edges = edgeList;
     }
+
+    suggestion.nodes.forEach(n => {
+      if (!n.data.category) n.data.category = getNodeCategory(n.data.nodeType || n.type);
+    });
 
     res.json(suggestion);
   } catch (error) {
@@ -894,6 +913,10 @@ router.post('/live-build', async (req, res) => {
         });
       }
     }
+
+    nodes.forEach(n => {
+      if (!n.data.category) n.data.category = getNodeCategory(n.data.nodeType || n.type);
+    });
 
     res.json({
       nodes,
